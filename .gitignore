@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Xcode user-specific (window layout, breakpoints, schemes you didn't share)
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Build output
+build/
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Xcode previews / test results
+*.xcresult
+
+# Secrets (in case you add any later)
+*.xcconfig.local
+Secrets.swift
+.env

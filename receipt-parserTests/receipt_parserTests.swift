@@ -6,6 +6,7 @@
 //
 
 import Testing
+@testable import receipt_parser
 
 struct receipt_parserTests {
 
