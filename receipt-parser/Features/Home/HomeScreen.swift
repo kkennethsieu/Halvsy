@@ -71,7 +71,15 @@ struct HomeScreen: View {
                             titleVisibility: .visible,
                             presenting: recordToDelete
                         ) { record in
-                            Button("Delete", role: .destructive) { context.delete(record); recordToDelete = nil }
+                            Button("Delete", role: .destructive) {
+                                Task {
+                                    try? await Task.sleep(for: .milliseconds(300))   // let the dialog close first
+                                    withAnimation {
+                                        context.delete(record)
+                                        try? context.save()
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -95,6 +103,7 @@ struct HomeScreen: View {
                 }
             }
         }
+        .toolbar(scanningImage == nil ? .visible : .hidden, for:.navigationBar)
         .task(id: item) {
             await scanPickedPhoto()
         }
