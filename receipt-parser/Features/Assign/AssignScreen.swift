@@ -149,6 +149,8 @@ struct AssignScreen: View {
 
 }
 
+#if DEBUG
+
 #Preview {
     @Previewable @State var path: [Route] = [.assign]
 
@@ -161,3 +163,5 @@ struct AssignScreen: View {
     }
     .environment(SplitSession.preview)
 }
+
+#endif

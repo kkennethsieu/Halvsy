@@ -240,7 +240,7 @@ struct HomeScreen: View {
     }
 
 }
-
+#if DEBUG
 #Preview {
     @Previewable @State var path: [Route] = []
     @Previewable @State var session: SplitSession?
@@ -250,4 +250,4 @@ struct HomeScreen: View {
             .environment(SplitSession.preview)
     }
 }
-
+#endif

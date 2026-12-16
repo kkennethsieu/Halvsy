@@ -168,7 +168,7 @@ private struct LabeledField: View {
         }
     }
 }
-
+#if DEBUG
 #Preview {
     NavigationStack {
         ProfileSheet()
@@ -176,3 +176,4 @@ private struct LabeledField: View {
             .modelContainer(previewContainer)
     }
 }
+#endif

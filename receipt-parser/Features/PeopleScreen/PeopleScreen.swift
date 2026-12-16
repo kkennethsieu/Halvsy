@@ -116,6 +116,7 @@ struct PeopleScreen: View {
     }
 }
 
+#if DEBUG
 #Preview("With people") {
     @Previewable @State var path: [Route] = []
 
@@ -135,3 +136,5 @@ struct PeopleScreen: View {
     .environment(SplitSession(record: SplitRecord(scanned: Receipt(items: []))))
     .modelContainer(previewContainer)
 }
+
+#endif

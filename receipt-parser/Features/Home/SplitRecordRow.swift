@@ -122,6 +122,7 @@ struct SplitRecordRow: View {
 
 // MARK: - Preview
 
+#if DEBUG
 #Preview {
     let completed = SplitRecord(scanned: Receipt(
         merchant: "Lazy Dog Restaurant & Bar",
@@ -151,3 +152,5 @@ struct SplitRecordRow: View {
     .screenBackground()
     .modelContainer(previewContainer)
 }
+
+#endif

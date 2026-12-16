@@ -4,13 +4,13 @@
 //
 //  Created by Kenneth Sieu on 11/25/26.
 //
-import PhotosUI
-import SwiftUI
+
+import Foundation
 import Vision
-import DataDetection
 
 struct ReceiptScanner {
-    let parser: any ReceiptParser = RuleReceiptParser()
+    let ruleParser = RuleReceiptParser()
+    let aiParser = ModelReceiptParser()
     
     func scan(_ data: Data) async throws -> (receipt: Receipt, image: Data) {
         // step 1: straighten the image
@@ -34,6 +34,7 @@ struct ReceiptScanner {
         }
         
         let rows = groupRows(boxes)
+        guard !rows.isEmpty else { throw ScanErrors.noTextFound }
         
 //        #if DEBUG
 //
@@ -86,11 +87,30 @@ struct ReceiptScanner {
 //        }
 //        #endif
         
-
-        let receipt = await parser.parse(lines: rows)
-        guard !receipt.items.isEmpty else { throw ScanErrors.noItemsFound }
-
-        return (receipt, flat)
+//        // 1. Rules
+//        let ruleReceipt = await ruleParser.parse(lines: rows)
+//        if !ruleReceipt.items.isEmpty, ruleReceipt.addsUp {
+//            print("Used Rule Receipt")
+//            return (ruleReceipt, flat)
+//        }
+//        
+//        // 2. Ai
+//        let aiReceipt = await aiParser.parse(lines: rows)
+//        if !aiReceipt.items.isEmpty, aiReceipt.addsUp {
+//            print("Used AI Receipt")
+//            return (aiReceipt, flat)
+//        }
+//
+//        // 3. Neither
+//        let fallback = ruleReceipt.items.isEmpty ? aiReceipt : ruleReceipt
+//        
+//        guard !fallback.items.isEmpty else { throw ScanErrors.noItemsFound }
+//
+//        print("used fallback receipt")
+//        return (fallback, flat)
+        let aiReceipt = await aiParser.parse(lines: rows)
+        print("Used AI Parser")
+        return (aiReceipt, flat)
     }
     
     

@@ -189,6 +189,7 @@ struct SummaryScreen: View {
     }
 }
 
+#if DEBUG
 #Preview {
     @Previewable @State var path: [Route] = [.summary]
 
@@ -197,3 +198,4 @@ struct SummaryScreen: View {
             .environment(SplitSession.preview)
     }
 }
+#endif
