@@ -38,31 +38,41 @@ struct ReceiptScanner {
 //        #if debug
 //        dump(doc)
 //        #endif
+
+            // 1. Run both at the same time.
+        async let ruleTask = ruleParser.parse(lines: rows)
+        async let aiTask = aiParser.parse(lines: rows)
+
+        let aiReceipt = await aiTask
+        if !aiReceipt.items.isEmpty, aiReceipt.addsUp {
+            print("used ai receipt")
+            return (aiReceipt.withoutFreeItems(), flat)
+        }
+
+        let ruleReceipt = await ruleTask
+        if !ruleReceipt.items.isEmpty, ruleReceipt.addsUp {
+            print("used rule receipt")
+            return (ruleReceipt.withoutFreeItems(), flat)
+        }
+//
+//        // 2. Neither
+        let fallback = ruleReceipt.items.isEmpty ? aiReceipt : ruleReceipt
         
-//        // 1. Rules
-//        let ruleReceipt = await ruleParser.parse(lines: rows)
-//        if !ruleReceipt.items.isEmpty, ruleReceipt.addsUp {
-//            print("Used Rule Receipt")
-//            return (ruleReceipt.withoutFreeItems(), flat)
-//        }
-//        
-//        // 2. Ai
+        guard !fallback.items.isEmpty else { throw ScanErrors.noItemsFound }
+
+        print("used fallback receipt")
+        return (fallback.withoutFreeItems(), flat)
+        
+        // ai TEST
 //        let aiReceipt = await aiParser.parse(lines: rows)
-//        if !aiReceipt.items.isEmpty, aiReceipt.addsUp {
-//            print("Used AI Receipt")
-//            return (aiReceipt.withoutFreeItems(), flat)
-//        }
-//
-//        // 3. Neither
-//        let fallback = ruleReceipt.items.isEmpty ? aiReceipt : ruleReceipt
-//        
-//        guard !fallback.items.isEmpty else { throw ScanErrors.noItemsFound }
-//
-//        print("used fallback receipt")
-//        return (fallback.withoutFreeItems(), flat)
-        let aiReceipt = await aiParser.parse(lines: rows)
-        print("Used AI Parser")
-        return (aiReceipt.withoutFreeItems(), flat)
+//        print("Used AI Parser")
+//        return (aiReceipt.withoutFreeItems(), flat)
+        
+        // RULE TEST
+//        let ruleReceipt = await ruleParser.parse(lines: rows)
+//        print("used rule receipt")
+//        return (ruleReceipt.withoutFreeItems(), flat)
+        
     }
     
     #if DEBUG
