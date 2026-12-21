@@ -21,6 +21,7 @@ struct AssignScreen: View {
     @State private var addItem = false
     @State private var itemToDelete: ReceiptItem?
     @State private var showReceipt = false
+    @State private var bannerDismissed = false
 
     var body: some View {
         ScrollView {
@@ -40,9 +41,12 @@ struct AssignScreen: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
-
-                if let check = session.parseCheck {
-                    ParseStatusBanner(check: check)
+                
+                if !bannerDismissed {
+                    ParseStatusBanner(check: session.parseCheck) {
+                        withAnimation { bannerDismissed = true }
+                    }
+                    .transition(.opacity)
                 }
 
                 LabelDivider(label: "Tap names to assign items")

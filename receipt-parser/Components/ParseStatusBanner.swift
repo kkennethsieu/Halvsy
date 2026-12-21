@@ -12,6 +12,8 @@ import SwiftUI
 struct ParseStatusBanner: View {
     let check: ParseCheck
 
+    var onDismiss: (() -> Void)? = nil
+
     private var tint: Color { check.addsUp ? .green : .orange }
 
     private var title: String {
@@ -24,7 +26,11 @@ struct ParseStatusBanner: View {
             return "Items add up to \(sum)"
         }
         if let subtotal = check.subtotal {
-            return "Items add up to \(sum), but the subtotal is \(subtotal.formatted(.currency(code: "USD")))"
+            let diff = subtotal - check.itemsSum
+            let amount = abs(diff).formatted(.currency(code: "USD"))
+            return diff > 0
+                ? "\(amount) short of the subtotal. An item may be missing."
+                : "\(amount) over the subtotal. An item may be extra or misread."
         }
         return "Items add up to \(sum). Some may be missing or misread."
     }
@@ -42,9 +48,19 @@ struct ParseStatusBanner: View {
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
+            
+            if let onDismiss {
+                Button(action: onDismiss) {
+                    Image(systemName: "xmark")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+            }
         }
         .padding(Spacing.md)
         .background(RoundedRectangle(cornerRadius: Radius.small).fill(tint.opacity(0.12)))
+        .animation(.default, value: check.addsUp)
     }
 }
 

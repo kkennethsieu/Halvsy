@@ -50,3 +50,18 @@ struct ParseCheck: Codable, Equatable {
         subtotal = receipt.subtotal
     }
 }
+
+extension Receipt {
+    /// Has items AND a subtotal or total, the minimum for a real receipt
+    var looksLikeReceipt: Bool {
+        !items.isEmpty && (subtotal != nil || total != nil)
+    }
+
+    /// Every item price actually appears in the scanned text, so the AI can't invent prices
+    func isGrounded(in rows: [String]) -> Bool {
+        let text = rows.joined(separator: " ")
+        return items.allSatisfy { item in
+            item.price == 0 || text.contains(item.price.urlAmount)   // "22.48"
+        }
+    }
+}

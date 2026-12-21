@@ -30,7 +30,6 @@ final class SplitSession {
     var tip: Decimal
     var tipPercent: Int?
     var taxRate: Decimal?
-    var parseCheck: ParseCheck?
     
     // MARK: Computed Vars
     var unassignedItems: [ReceiptItem] {
@@ -53,6 +52,10 @@ final class SplitSession {
         )
     }
     
+    var parseCheck: ParseCheck {
+        ParseCheck(receipt)
+    }
+    
     // MARK: Init
     init(record: SplitRecord){
         self.record = record
@@ -63,12 +66,11 @@ final class SplitSession {
         tip = saved.tip
         tipPercent = saved.tipPercent
         taxRate = saved.taxRate
-        parseCheck = saved.parseCheck
     }
     
     var data: SplitData {
         SplitData(receipt: receipt, people: people, assignments: assignments,
-                  tip: tip, tipPercent: tipPercent, taxRate: taxRate, parseCheck: parseCheck)
+                  tip: tip, tipPercent: tipPercent, taxRate: taxRate)
     }
     
     

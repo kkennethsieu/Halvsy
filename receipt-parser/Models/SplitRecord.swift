@@ -15,10 +15,9 @@ struct SplitData: Codable, Equatable {
     var tip: Decimal
     var tipPercent: Int?
     var taxRate: Decimal?
-    var parseCheck: ParseCheck?
     
     static let empty = SplitData(receipt: Receipt(items: []), people: [],
-                                 assignments: [:], tip: 0, tipPercent: nil, taxRate: nil, parseCheck: nil)
+                                 assignments: [:], tip: 0, tipPercent: nil, taxRate: nil)
 }
 
 extension SplitData {
@@ -72,7 +71,6 @@ extension SplitRecord {
             tip: receipt.gratuity ?? 0,
             tipPercent: nil,
             taxRate: rate,
-            parseCheck: ParseCheck(receipt)
         ))
     }
     

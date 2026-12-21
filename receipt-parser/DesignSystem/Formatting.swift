@@ -27,5 +27,15 @@ extension Decimal {
         guard let value = Decimal(string: cleaned) else { return nil }
         self = value.roundedToCents()
     }
+    
+    /// Always "22.48": 2 decimals, no commas, and a dot whatever the phone's region.
+    /// Used for URLs and text matching, never shown to the user.
+    var urlAmount: String {
+        roundedToCents().formatted(
+            .number
+                .precision(.fractionLength(2))
+                .grouping(.never)
+                .locale(Locale(identifier: "en_US_POSIX"))
+        )
+    }
 }
-

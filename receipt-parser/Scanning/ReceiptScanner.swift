@@ -45,22 +45,29 @@ struct ReceiptScanner {
 
         let aiReceipt = await aiTask
         if !aiReceipt.items.isEmpty, aiReceipt.addsUp {
+            #if DEBUG
             print("used ai receipt")
+            #endif
             return (aiReceipt.withoutFreeItems(), flat)
         }
 
         let ruleReceipt = await ruleTask
         if !ruleReceipt.items.isEmpty, ruleReceipt.addsUp {
+            #if DEBUG
             print("used rule receipt")
+            #endif
             return (ruleReceipt.withoutFreeItems(), flat)
         }
 //
 //        // 2. Neither
-        let fallback = ruleReceipt.items.isEmpty ? aiReceipt : ruleReceipt
-        
-        guard !fallback.items.isEmpty else { throw ScanErrors.noItemsFound }
+        let candidates = [ruleReceipt, aiReceipt].filter {
+            $0.looksLikeReceipt && $0.isGrounded(in: rows)
+        }
+        guard let fallback = candidates.first else { throw ScanErrors.noItemsFound }
 
+        #if DEBUG
         print("used fallback receipt")
+        #endif
         return (fallback.withoutFreeItems(), flat)
         
         // ai TEST
