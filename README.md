@@ -111,7 +111,7 @@ receipt-parserTests/  Parser, split calculator and assignment tests
 ## Running the project
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/halvsy.git
+git clone https://github.com/kkennethsieu/halvsy.git
 open halvsy/receipt-parser.xcodeproj
 ```
 
