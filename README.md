@@ -1,4 +1,3 @@
-<img width="1920" height="1080" alt="halvsy-screens" src="https://github.com/user-attachments/assets/2596edae-42e2-4389-a627-2fda9c4ea26b" />
 # Halvsy
 
 **Scan a receipt, tap who had what, and request everyone's share on Venmo.**
