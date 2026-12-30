@@ -1,3 +1,4 @@
+<img width="1920" height="1080" alt="halvsy-screens" src="https://github.com/user-attachments/assets/2596edae-42e2-4389-a627-2fda9c4ea26b" />
 # Halvsy
 
 **Scan a receipt, tap who had what, and request everyone's share on Venmo.**
@@ -7,9 +8,8 @@ Halvsy is an iOS app that turns a photo of a restaurant receipt into an itemized
 ![Halvsy screens: scan, assign and summary](docs/halvsy-screens.jpg)
 
 ### Demo
+https://github.com/user-attachments/assets/6e953fe5-6eb5-457d-b55b-3f29e15fe6f0
 
-<!-- Replace the link below with the one GitHub gives you when you drag the video into the README editor -->
-https://github.com/user-attachments/assets/REPLACE-WITH-VIDEO-ID
 
 [Download the demo video](docs/timeline-halvsy.mp4)
 
