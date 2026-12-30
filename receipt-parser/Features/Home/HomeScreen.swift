@@ -32,13 +32,17 @@ struct HomeScreen: View {
     var body: some View {
         Group {
             if records.isEmpty {
-                ContentUnavailableView(
-                    "No splits yet",
-                    systemImage: "receipt",
-                    description: Text(
-                        "Scan a receipt to split your first bill."
-                    )
-                )
+                ContentUnavailableView {
+                    Label("No splits yet", systemImage: "receipt")
+                } description: {
+                    Text("Scan a receipt to split your first bill.")
+                } actions: {
+                    Button("Try a sample receipt") {
+                        Task { await scanSample() }
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(scanningImage != nil)
+                }
             } else {
                 ScrollView {
                     ForEach(records) { record in
@@ -237,6 +241,16 @@ struct HomeScreen: View {
             print("🧾 scan failed:", error)
             errorMsg = error.localizedDescription
         }
+    }
+    
+    func scanSample() async {
+        guard let image = UIImage(named: "SampleReceipt"),
+              let data = image.jpegData(compressionQuality: 0.9)
+        else {
+            errorMsg = ScanErrors.couldNotLoadImage.localizedDescription
+            return
+        }
+        await process(data)
     }
 
     private func open(_ record: SplitRecord) {
